@@ -122,6 +122,11 @@ class Marionette {
     return this.sendCommand("WebDriver:ElementClick", { id: elementId });
   }
 
+  async getPageSource() {
+    const resp = await this.sendCommand("WebDriver:GetPageSource");
+    return resp[3].value; // the full HTML as a string
+  }
+
   deleteSession() {
     return this.sendCommand("WebDriver:DeleteSession");
   }
@@ -175,6 +180,9 @@ class Marionette {
 
     console.log("Alert text:", await client.getAlertText());
     await client.acceptAlert();
+
+    const html = await client.getPageSource();
+    console.log("Page HTML:\n", html);
 
     await client.deleteSession();
   } finally {
